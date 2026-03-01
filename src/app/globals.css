@@ -2,26 +2,115 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body text-maratha-charcoal bg-maratha-cream antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .btn-bhagwa {
+    @apply bg-bhagwa-500 hover:bg-bhagwa-600 text-white font-semibold py-2.5 px-6 rounded-lg
+           transition-all duration-200 shadow-md hover:shadow-lg active:scale-[0.98]
+           focus:outline-none focus:ring-2 focus:ring-bhagwa-400 focus:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply border-2 border-bhagwa-500 text-bhagwa-600 hover:bg-bhagwa-500 hover:text-white
+           font-semibold py-2.5 px-6 rounded-lg transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-bhagwa-400 focus:ring-offset-2;
+  }
+
+  .btn-dark {
+    @apply bg-maratha-charcoal hover:bg-maratha-brown text-white font-semibold py-2.5 px-6
+           rounded-lg transition-all duration-200 shadow-md hover:shadow-lg
+           focus:outline-none focus:ring-2 focus:ring-maratha-charcoal focus:ring-offset-2;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-md border border-bhagwa-100/50 p-6
+           transition-all duration-200 hover:shadow-lg;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border-2 border-bhagwa-200 rounded-lg bg-white
+           focus:border-bhagwa-500 focus:ring-2 focus:ring-bhagwa-200 focus:outline-none
+           transition-all duration-200 text-maratha-charcoal placeholder:text-gray-400;
+  }
+
+  .section-heading {
+    @apply text-3xl md:text-4xl font-heading font-bold text-maratha-charcoal
+           border-b-4 border-bhagwa-500 pb-2 inline-block;
+  }
+
+  .badge-confirmed {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+           bg-green-100 text-green-800;
+  }
+
+  .badge-cancelled {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+           bg-red-100 text-red-800;
+  }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* Calendar specific styles */
+.calendar-day {
+  @apply relative flex flex-col items-center justify-center p-1 min-h-[3rem] md:min-h-[4rem]
+         rounded-lg transition-all duration-150 cursor-pointer text-sm;
+}
+
+.calendar-day-available {
+  @apply bg-green-50 hover:bg-green-100 border border-green-200 text-green-700;
+}
+
+.calendar-day-booked {
+  @apply bg-red-50 border border-red-200 text-red-700 cursor-not-allowed;
+}
+
+.calendar-day-past {
+  @apply bg-gray-50 border border-gray-200 text-gray-400 cursor-not-allowed;
+}
+
+.calendar-day-today {
+  @apply ring-2 ring-bhagwa-500 ring-offset-1;
+}
+
+/* Decorative border pattern */
+.maratha-border {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #FF671F 0px,
+    #FF671F 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  height: 4px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-bhagwa-50;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-bhagwa-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-bhagwa-500;
 }
